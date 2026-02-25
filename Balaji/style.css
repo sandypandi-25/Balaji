@@ -1,0 +1,217 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#40829f,#203a43,#2c5364);
+    min-height:100vh;
+    transition:0.4s;
+}
+
+/* HEADER */
+header{
+    background:#2c2a2a;
+    padding:25px;
+    text-align:center;
+}
+
+.brand{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    font-size:35px;
+    animation:rotateLogo 6s linear infinite;
+}
+
+@keyframes rotateLogo{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.shop-name{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:2px;
+    background:linear-gradient(90deg,#ffcc00,#ffffff,#ffcc00);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 4s linear infinite;
+}
+
+@keyframes shine{
+    to{background-position:200% center;}
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* BUTTONS */
+.top-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+.theme-btn{background:#222;color:white;}
+.calc-btn{background:#ff9800;color:white;}
+.old-btn{background:#4CAF50;color:white;}
+.back-btn{background:#f44336;color:white;}
+.print-btn{background:#673ab7;color:white;}
+.save-btn{background:#009688;color:white;}
+.add-btn{background:#2196F3;color:white;}
+
+input{
+    width:100%;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:#222;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+.total-box{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    text-align:right;
+}
+
+/* CALCULATOR */
+.calculator{
+    position:fixed;
+    bottom:-100%;
+    left:0;
+    width:100%;
+    background:#1c1c1c;
+    color:white;
+    border-top-left-radius:25px;
+    border-top-right-radius:25px;
+    padding:20px;
+    transition:0.4s;
+}
+
+.calculator.active{
+    bottom:0;
+}
+
+.calc-display{
+    width:100%;
+    padding:15px;
+    font-size:22px;
+    background:black;
+    color:#0f0;
+    text-align:right;
+    border:none;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.calc-buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.calc-buttons button{
+    padding:18px;
+    font-size:18px;
+    border-radius:10px;
+    background:#333;
+    color:white;
+}
+
+.operator{background:#ff9800 !important;}
+.equal{background:#4CAF50 !important;grid-column:span 2;}
+.clear{background:#f44336 !important;}
+.close-btn{background:#777 !important;grid-column:span 2;}
+
+/* LIGHT MODE */
+body.light{
+    background:#f4f6f9;
+}
+
+body.light .container{
+    background:white;
+}
+
+body.light header{
+    background:#eaeaea;
+    color:#111;
+}
+
+/* PARTICLES */
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:rgba(255,255,255,0.1);
+    animation:float 20s linear infinite;
+    border-radius:50%;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh) scale(0);}
+    to{transform:translateY(-10vh) scale(1);}
+}
+
+@media(max-width:768px){
+    .container{
+        margin:10px;
+        padding:15px;
+    }
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sri Balaji Waste Paper Mart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">♻</div>
+        <h1 class="shop-name">Sri Balaji Waste Paper Mart</h1>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="top-buttons">
+        <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+        <button class="calc-btn" onclick="openCalc()">Calculator</button>
+        <button class="old-btn" onclick="showOldRecords()">Old Records</button>
+    </div>
+
+    <!-- NEW ENTRY PAGE -->
+    <div id="newPage">
+
+        <h2>Today's Entry</h2>
+        <p class="date-text" id="todayDate"></p>
+
+        <button class="add-btn" onclick="addRow()">+ Add Material</button>
+
+        <table id="entryTable">
+            <tr>
+                <th>Material Name</th>
+                <th>Amount (₹)</th>
+                <th>Remove</th>
+            </tr>
+        </table>
+
+        <div class="total-box">
+            Grand Total: ₹ <span id="grandTotal">0</span>
+        </div>
+
+        <div class="action-buttons">
+            <button class="save-btn" onclick="saveData()">Save</button>
+            <button class="print-btn" onclick="window.print()">Print Bill</button>
+        </div>
+
+    </div>
+
+    <!-- OLD RECORD PAGE -->
+    <div id="oldPage" style="display:none;">
+
+        <button class="back-btn" onclick="backToNew()">← Back</button>
+
+        <h2>Old Records</h2>
+
+        <label>Select Date:</label>
+        <input type="date" id="searchDate" onchange="loadOldRecords()">
+
+        <div id="oldData"></div>
+
+    </div>
+
+</div>
+
+<!-- CALCULATOR -->
+<div class="calculator" id="calculator">
+
+    <input type="text" id="calcDisplay" class="calc-display" readonly>
+
+    <div class="calc-buttons">
+        <button onclick="clearCalc()" class="clear">C</button>
+        <button onclick="append('%')" class="operator">%</button>
+        <button onclick="append('/')" class="operator">÷</button>
+        <button onclick="append('*')" class="operator">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('-')" class="operator">−</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('+')" class="operator">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="calculateCalc()" class="equal">=</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button onclick="closeCalc()" class="close-btn">Close</button>
+    </div>
+
+</div>
+
+<div class="particles"></div>
+
+<script>
+
+// AUTO DATE
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("todayDate").innerText = today;
+
+let table = document.getElementById("entryTable");
+let grandTotal = document.getElementById("grandTotal");
+
+// ADD ROW
+function addRow(){
+    let row = table.insertRow();
+    row.innerHTML = `
+        <td><input type="text" placeholder="Enter material"></td>
+        <td><input type="number" oninput="calculateTotal()" placeholder="₹"></td>
+        <td><button onclick="removeRow(this)">X</button></td>
+    `;
+}
+
+// REMOVE ROW
+function removeRow(btn){
+    btn.parentElement.parentElement.remove();
+    calculateTotal();
+}
+
+// GRAND TOTAL
+function calculateTotal(){
+    let total = 0;
+    let rows = table.rows;
+    for(let i=1;i<rows.length;i++){
+        let amount = rows[i].cells[1].children[0].value;
+        total += Number(amount) || 0;
+    }
+    grandTotal.innerText = total;
+}
+
+// SAVE DATA
+function saveData(){
+    let rows = table.rows;
+    let data = [];
+
+    for(let i=1;i<rows.length;i++){
+        let material = rows[i].cells[0].children[0].value;
+        let amount = rows[i].cells[1].children[0].value;
+
+        if(material && amount){
+            data.push({material,amount});
+        }
+    }
+
+    localStorage.setItem(today, JSON.stringify(data));
+    alert("Data Saved Successfully!");
+}
+
+// PAGE SWITCH
+function showOldRecords(){
+    document.getElementById("newPage").style.display="none";
+    document.getElementById("oldPage").style.display="block";
+}
+
+function backToNew(){
+    document.getElementById("newPage").style.display="block";
+    document.getElementById("oldPage").style.display="none";
+}
+
+// LOAD OLD DATA
+function loadOldRecords(){
+    let date = document.getElementById("searchDate").value;
+    let data = JSON.parse(localStorage.getItem(date));
+
+    if(!data){
+        document.getElementById("oldData").innerHTML="No Records Found";
+        return;
+    }
+
+    let html = "<table><tr><th>Material</th><th>Amount (₹)</th></tr>";
+    let total=0;
+
+    data.forEach(item=>{
+        html += `<tr><td>${item.material}</td><td>${item.amount}</td></tr>`;
+        total += Number(item.amount);
+    });
+
+    html += `<tr><th>Total</th><th>₹ ${total}</th></tr></table>`;
+    document.getElementById("oldData").innerHTML = html;
+}
+
+// CALCULATOR
+function openCalc(){
+    document.getElementById("calculator").classList.add("active");
+}
+
+function closeCalc(){
+    document.getElementById("calculator").classList.remove("active");
+}
+
+function append(value){
+    document.getElementById("calcDisplay").value += value;
+}
+
+function clearCalc(){
+    document.getElementById("calcDisplay").value = "";
+}
+
+function calculateCalc(){
+    try{
+        document.getElementById("calcDisplay").value =
+        eval(document.getElementById("calcDisplay").value);
+    }catch{
+        alert("Invalid Calculation");
+    }
+}
+
+// THEME TOGGLE
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+// PARTICLES
+let particlesContainer = document.querySelector(".particles");
+
+for(let i=0;i<30;i++){
+    let span = document.createElement("span");
+    span.style.left = Math.random()*100 + "vw";
+    span.style.animationDuration = (10 + Math.random()*10) + "s";
+    span.style.opacity = Math.random();
+    particlesContainer.appendChild(span);
+}
+
+</script>
+
+</body>
+</html>
